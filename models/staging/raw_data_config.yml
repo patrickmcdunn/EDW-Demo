@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: edw-demo-1313
+    schema: raw_data
+    tables: 
+      - name: app_usage_events
+      - name: app_users
+      - name: companies
+      - name: customers
+      - name: deals
+      - name: invoices
+      - name: subscriptions
