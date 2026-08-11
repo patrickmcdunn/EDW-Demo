@@ -6,6 +6,7 @@ raw_deals as (
 
 , clean_json as (
     select
+        id as deal_id,
         trim(json_value(properties, '$.associated_company_id')) as associated_company_id,
         trim(json_value(properties, '$.dealstage')) as dealstage,
         trim(json_value(properties, '$.amount')) as amount,
@@ -28,7 +29,7 @@ raw_deals as (
             when dealstage = "appointmentscheduled" then "Appointment Scheduled"
             when dealstage = "qualifiedtobuy" then "Qualified to Buy"
             when dealstage = "presentationscheduled" then "Presentation Scheduled"
-            else dealstage
+            else initcap(dealstage)
         end as dealstage,
         cast(amount as NUMERIC) as amount,
         cast(closedate as TIMESTAMP) as closedate
@@ -37,6 +38,7 @@ raw_deals as (
 
 select * from clean_and_cast
 
+-- Example raw JSON
 -- {
 -- 	"associated_company_id": "25631219101",
 -- 	"dealstage": "closedwon",
