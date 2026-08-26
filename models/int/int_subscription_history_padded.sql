@@ -24,6 +24,22 @@ date_spine as (
             interval 1 day
         )
     ) as date_day
+),
+
+padded_subscriptions as (
+    select 
+        date_spine.date_day,
+        stg_subscriptions.subscription_id as stripe_subscription_id,
+        stg_subscriptions.customer_id as stripe_customer_id,
+        stg_subscriptions.status as subscription_status,
+        stg_subscriptions.plan_id,
+        stg_subscriptions.plan_mrr,
+        stg_subscriptions.current_period_started_at,
+        stg_subscriptions.canceled_at,
+    from date_spine
+    inner join stg_subscriptions
+        on date_spine.date_day >= cast(stg_subscriptions.current_period_started_at as date)
+        and date_spine.date_day <= coalesce( cast(stg_subscriptions.canceled_at as date), current_date())
 )
 
-select * from date_spine
+select * from padded_subscriptions
