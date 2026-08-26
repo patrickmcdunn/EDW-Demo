@@ -15,14 +15,15 @@ get_start_date as (
 
 date_spine as (
     select 
-        cast(date_day as date) as date_day
-    from (
-        {{ dbt_utils.date_spine(
-            datepart="day",
-            start_date="(select cast(start_date as string) from get_start_date)",
-            end_date="date_add(current_date(), interval 1 day)"
-        ) }}
-    )
+        date_day
+    from get_start_date,
+    unnest(
+        generate_date_array(
+            cast(start_date as date),
+            current_date(),
+            interval 1 day
+        )
+    ) as date_day
 )
 
 select * from date_spine
