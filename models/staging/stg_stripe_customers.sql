@@ -19,8 +19,8 @@ extracted as (
 final as (
     select
         -- ids & keys
-        customer_id,
-        raw_company_id as company_id,
+        cast(customer_id as string) as customer_id,
+        cast(raw_company_id as string) as company_id,
         
         -- attributes
         email,

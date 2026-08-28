@@ -6,7 +6,7 @@ raw_companies as (
 
 extracted as (
     select
-        id as company_id,
+        cast(id as string) as company_id,
         createdAt as created_at,
         json_value(properties, '$.name') as company_name
     from raw_companies
